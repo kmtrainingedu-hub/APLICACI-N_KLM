@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Deportivo - Google Sheets DB</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <main class="container">
+        <nav>
+            <button class="tab-button active" onclick="showTab('registro')">Registro de Cliente</button>
+            <button class="tab-button" onclick="showTab('informes')">Generar Informe </button>
+        </nav>
+        
+<div class="container" style="margin-top: 20px; padding: 0;">
+    <div class="share-box">
+        <p>📱 Link para el Cliente:</p>
+
+        <div class="link-container" style="display: flex; gap: 10px; align-items: center;">
+            
+            <!-- Input que abre el link al hacer clic -->
+            <input 
+                type="text" 
+                id="mobileFormLink" 
+                readonly 
+                style="flex: 1; cursor: pointer;" 
+                value="https://kelvin-aplicaci-n-movil.vercel.app/"
+                
+            >
+
+            <!-- Botón copiar -->
+            <button class="copy-btn" id="copyLinkButton">Copiar</button>
+        </div>
+    </div>
+</div>
+
+        <section id="registro" class="tab-content active">
+            <h2>Formulario de Evaluación</h2>
+            <form id="clientForm">
+                <h3>Datos Personales</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre_completo" >Nombre Completo:</label>
+                        <input type="text" id="nombre_completo" placeholder="!NOMBRE COMPLETO!"  required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad">
+                    </div>
+                    <div class="form-group">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo">
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico:</label>
+                        <input type="email" id="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_evaluacion">Fecha de Evaluación:</label>
+                        <input type="date" id="fecha_evaluacion" required>
+                    </div>
+                </div>
+
+                <h3>Datos Antropométricos</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="peso_kg">Peso (kg):</label>
+                        <input type="number" step="0.1" id="peso_kg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estatura_cm">Estatura (cm):</label>
+                        <input type="number" step="0.1" id="estatura_cm" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="imc">IMC (Calculado):</label>
+                        <input type="number" id="imc" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="grasa_corporal_pct">% Grasa Corporal:</label>
+                        <input type="number" step="0.1" id="grasa_corporal_pct">
+                    </div>
+                    <div class="form-group">
+                        <label for="masa_muscular">Masa Muscular (kg):</label>
+                        <input type="number" step="0.1" id="masa_muscular">
+                    </div>
+                </div>
+
+                <h3>Medidas Corporales (cm)</h3>
+                <div class="form-grid-small">
+                    <div class="form-group">
+                        <label for="med_brazos">Brazos:</label>
+                        <input type="number" step="0.1" id="med_brazos">
+                    </div>
+                    <div class="form-group">
+                        <label for="med_pecho">Pecho:</label>
+                        <input type="number" step="0.1" id="med_pecho">
+                    </div>
+                    <div class="form-group">
+                        <label for="med_cintura">Cintura:</label>
+                        <input type="number" step="0.1" id="med_cintura">
+                    </div>
+                    <div class="form-group">
+                        <label for="med_caderas">Caderas:</label>
+                        <input type="number" step="0.1" id="med_caderas">
+                    </div>
+                    <div class="form-group">
+                        <label for="med_piernas">Piernas:</label>
+                        <input type="number" step="0.1" id="med_piernas">
+                    </div>
+                </div>
+
+                <h3>Información de Salud</h3>
+                <div class="form-group-full">
+                    <label for="enfermedades_lesiones">Enfermedades o Lesiones Previas:</label>
+                    <textarea id="enfermedades_lesiones" rows="3"></textarea>
+                </div>
+                <div class="form-group-full">
+                    <label for="alergias">Alergias:</label>
+                    <textarea id="alergias" rows="2"></textarea>
+                </div>
+                <div class="form-group-full">
+                    <label for="cirugias_recientes">Cirugías Recientes:</label>
+                    <textarea id="cirugias_recientes" rows="2"></textarea>
+                </div>
+                <div class="form-group-full">
+                    <label for="medicamentos_actuales">Medicamentos Actuales:</label>
+                    <textarea id="medicamentos_actuales" rows="2"></textarea>
+                </div>
+                <div class="form-group-full">
+                    <label for="estres_sueno">Horas de sueño:</label>
+                    <textarea id="estres_sueno" rows="2"></textarea>
+                </div>
+                <div class="form-group-full">
+                     <label for="metas_cliente">Metas y Objetivos:</label>
+                    <textarea id="metas_cliente" rows="3"></textarea>
+                </div>
+
+
+                <button type="submit" class="submit-btn">Guardar </button>
+            </form>
+        </section>
+
+       <section id="informes" class="tab-content">
+            <h2>Generar Informe y Seguimiento</h2> 
+            
+            <div class="search-bar">
+                <input type="text" id="searchName" placeholder="Buscar cliente por nombre...">
+                <button id="searchButton">Buscar</button>
+            </div>
+
+            <div id="reportResult">
+                <p>Busca un cliente para ver sus detalles y poder editarlos.</p>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top:20px; justify-content: flex-end;">
+                <button id="saveChangesButton" class="download-btn" style="display:none;">Guardar Cambios</button>
+                <button id="downloadPdfButton" style="display:none;" class="download-btn">Descargar Informe PDF</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

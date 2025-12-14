@@ -1,0 +1,278 @@
+/* Estilos Generales */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+h2, h3 {
+    color: #0056b3;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Navegación de Pestañas */
+nav {
+    display: flex;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+}
+.tab-button {
+    flex-grow: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.2s ease;
+}
+.tab-button:hover {
+    background-color: #e9ecef;
+}
+.tab-button.active {
+    color: #0056b3;
+    border-bottom: 3px solid #0056b3;
+    background-color: #fff;
+}
+.tab-content {
+    padding: 30px;
+    display: none; /* Ocultas por defecto */
+}
+.tab-content.active {
+    display: block; /* Muestra la pestaña activa */
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.form-grid-small {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+.form-group, .form-group-full {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label, .form-group-full label {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.form-group input, .form-group select, .form-group-full textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.form-group input[readonly] {
+    background-color: #eee;
+}
+.form-group-full textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ================================================= */
+/* 1. BOTONES AZULES (Registro y Buscar)    */
+/* ================================================= */
+.submit-btn, .search-bar button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+.submit-btn:hover, .search-bar button:hover {
+    background-color: #0056b3;
+}
+
+/* ================================================= */
+/* 2. BOTONES VERDES (Guardar Cambios y PDF)     */
+/* ================================================= */
+.download-btn { /* CLASE UNIVERSAL PARA LOS BOTONES VERDES DEL INFORME */
+    background-color: #28a745; /* Verde */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    /* Para agruparlos con el div flexible */
+    margin-top: 20px; 
+}
+.download-btn:hover {
+    background-color: #218838;
+}
+
+/* Sección de Informes */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.search-bar input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+#reportResult {
+    margin-top: 20px;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 8px;
+    background: #fdfdfd;
+}
+/* REGLAS ELIMINADAS: #downloadPdfButton ya no es necesario, ya usa .download-btn */
+
+/* Estilos del Informe (dentro de #reportResult) */
+.report {
+    padding: 20px;
+}
+.report-header {
+    text-align: center;
+    border-bottom: 2px solid #0056b3;
+    margin-bottom: 20px;
+}
+.report-header h1 {
+    margin: 0;
+    color: #0056b3;
+}
+.report-header p {
+    font-size: 1.1em;
+    color: #555;
+    margin: 5px 0 15px 0;
+}
+.report-section {
+    margin-bottom: 25px;
+}
+.report-section h3 {
+    background-color: #f4f7f6;
+    padding: 10px;
+    border-radius: 5px;
+    color: #0056b3;
+    border-bottom: none;
+    margin-top: 0;
+}
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.report-item {
+    background: #fcfcfc;
+    padding: 10px;
+    border-radius: 4px;
+}
+.report-item strong {
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+}
+.report-item span {
+    color: #555;
+}
+.report-notes {
+    background: #fffbef;
+    border-left: 4px solid #ffc107;
+    padding: 10px;
+}
+/* --- NUEVO: Estilos para la sección de Compartir Link --- */
+.share-box {
+    background-color: #e0f2f1;
+    border: 1px solid #26a69a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.share-box p {
+    margin: 0;
+    font-weight: 600;
+    color: #00695c;
+    white-space: nowrap;
+}
+
+.link-container {
+    display: flex;
+    flex-grow: 1;
+    gap: 5px;
+}
+
+.link-container input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    color: #555;
+    background: #fff;
+}
+
+.copy-btn {
+    background-color: #26a69a;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.copy-btn:hover { background-color: #00897b; }
+
+/* --- NUEVO: Estilos para el Informe Editable --- */
+.report-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dashed #ccc; /* Línea punteada para indicar que es editable */
+    background: transparent;
+    font-size: inherit;
+    font-family: inherit;
+    color: #333;
+    font-weight: inherit;
+    padding: 2px 0;
+}
+
+.report-input:focus {
+    outline: none;
+    border-bottom: 2px solid #0056b3;
+    background-color: #f0f8ff;
+}
+
+/* Ajuste para que los inputs se vean bien dentro de las cajas del reporte */
+.report-item {
+    display: flex;
+    flex-direction: column;
+}
